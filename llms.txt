@@ -1,0 +1,16 @@
+# Quantum Context Reuse
+
+A binary sign prompt is read before the query is known. What can an arbitrary classical or quantum memory retained at that instant achieve, given a request for independent samples to the same late question?
+
+## Read by question
+
+- [Overview](README.md) and [scientific index](science/README.md): model, parameters, independent batch and resource choices.
+- [Phase encoding and compression](science/context-reuse.md): unrestricted masks, retained qubits, exact output extraction and prompt rereads.
+- [Converse and audits](science/reuse-converse.md): dense unitary packing, information in a list and tests inspecting only part of a batch.
+- [Learned short queries](science/learned-queries.md): cubic masks, small measurement circuit, classical one-answer bound and longer query variants.
+- [Learning from generated symbols](science/query-learning.md): designed versus passive examples, recovery of a global map and an episodic scalar.
+- [Repeated short queries](science/repeated-short-query.md): classical lower bound for joint-law simulation and quantum lower bound for uniform independent inputs.
+- [Worked introduction](learning/bridge.md) and [30 milestones](learning/milestones.md): a four-sign interference calculation and a finite-field calibration.
+- [Related work](references/README.md) and [verification](verification/README.md): antecedents, reproducible commands, the meaning of each finite check.
+
+Keep worst-case inputs distinct from mean conditional accuracy on independent uniform inputs. Shared learned weights have the same status on both sides. Prompt retention, fresh draws, calibration examples and running time are separate costs. The intermediate classical short-query memory cost has upper and lower bounds. The asymptotic crossover is settled.
