@@ -62,13 +62,13 @@ The mean over questions of the deterministic score for message $`m`$ is at most 
 
 ## Quantum converse for uniform inputs
 
-Write $`P`$ for the true joint law of $`(X,Q,Y)`$ under the simulator and let $`P_0=P_XP_{Q,Y}`$. Since $`0\le G\le32`$ and $`\mathbb E_PG>3/2`$, the event $`E=\{G\ge5/4\}`$ has $`P(E)\ge 1/128`$. Under $`P_0`$, condition on any $`q,Y`$. The score is bounded by $`X^{\mathsf T}BX`$, with $`B=k^{-1}\sum_{j\in T(Y)}v_{q,j}v_{q,j}^{\mathsf T}`$. Orthonormality gives $`\|B\|\le1/k`$ and $`\operatorname{tr}B\le1`$. The same tail bound now gives $`P_0(E)\le e^{-3k/448}`$. Binary data processing for relative entropy in bits yields
+Write $`P`$ for the true joint law of $`(X,Q,Y)`$ under the simulator and let $`P_0=P_XP_{Q,Y}`$. Since $`0\le G\le32`$ and $`\mathbb E_PG>3/2`$, the event $`E=\{G\ge5/4\}`$ has $`P(E)\ge 1/128`$. Under $`P_0`$, condition on any $`q,Y`$. The score is bounded by $`X^{\mathsf T}BX`$, with $`B=k^{-1}\sum_{j\in T(Y)}v_{q,j}v_{q,j}^{\mathsf T}`$. Orthonormality gives $`\|B\|\le1/k`$ and $`\mathrm{tr}(B)\le1`$. The same tail bound now gives $`P_0(E)\le e^{-3k/448}`$. Binary data processing for relative entropy in bits yields
 
 ```math
 I(X;Q,Y)\ge P(E)\log_2(1/P_0(E))-1\ge\frac{3k}{128\cdot448\ln2}-1 .
 ```
 
-Independent queries give $`I(X;Q,Y)=I(X;Y\mid Q)`$. If the cache has $`s`$ qubits, condition on independent public coins and the independent query. Data processing and Holevo's bound give $`I(X;Y\mid Q)\le s`$. This proves the linear-in-$`k`$ asymptotic lower bound for growing $`k`$. For bounded $`k`$ one qubit is necessary for sufficiently large $`N`$: with zero qubits $`P=P_0`$, and the expected deduplicated score is at most $`\mathbb E X^{\mathsf T}BX=\operatorname{tr}B\le1`$, contrary to the score bound.
+Independent queries give $`I(X;Q,Y)=I(X;Y\mid Q)`$. If the cache has $`s`$ qubits, condition on independent public coins and the independent query. Data processing and Holevo's bound give $`I(X;Y\mid Q)\le s`$. This proves the linear-in-$`k`$ asymptotic lower bound for growing $`k`$. For bounded $`k`$ one qubit is necessary for sufficiently large $`N`$: with zero qubits $`P=P_0`$, and the expected deduplicated score is at most $`\mathbb E X^{\mathsf T}BX=\mathrm{tr}(B)\le1`$, contrary to the score bound.
 
 ## Consequence and scope
 

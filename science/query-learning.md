@@ -4,16 +4,16 @@ Each example consists of a classical prompt, a question, and one output token. T
 
 ## Designed calibration on a flat prompt
 
-Set every sign to $`+1`$ and choose a nonzero question. Write $`\beta=Lq`$ and $`u=\beta^{-1/3}`$ in $`F=\mathbb F_{2^n}`$. A token $`j`$ is uniform on the affine hyperplane $`\operatorname{Tr}(ju)=1`$. To see this, square the Fourier sum and group the pairs of indices according to their difference $`d`$. The identity $`\operatorname{Tr}(ai^2)=\operatorname{Tr}(a^{2^{n-1}}i)`$ gives
+Set every sign to $`+1`$ and choose a nonzero question. Write $`\beta=Lq`$ and $`u=\beta^{-1/3}`$ in $`F=\mathbb F_{2^n}`$. A token $`j`$ is uniform on the affine hyperplane $`\mathrm{Tr}(ju)=1`$. To see this, square the Fourier sum and group the pairs of indices according to their difference $`d`$. The identity $`\mathrm{Tr}(ai^2)=\mathrm{Tr}(a^{2^{n-1}}i)`$ gives
 
 ```math
-p_{1,\beta}(j)=N^{-1}\sum_d(-1)^{\operatorname{Tr}(jd+\beta d^3)}
-\mathbb E_i(-1)^{\operatorname{Tr}([\beta d^2+(\beta d)^{2^{n-1}}]i)}.
+p_{1,\beta}(j)=N^{-1}\sum_d(-1)^{\mathrm{Tr}(jd+\beta d^3)}
+\mathbb E_i(-1)^{\mathrm{Tr}([\beta d^2+(\beta d)^{2^{n-1}}]i)}.
 ```
 
-The inner average vanishes except when $`d=0`$ or $`\beta d^3=1`$. Since $`n`$ is odd, cubing permutes $`F`$ and $`\operatorname{Tr}(1)=1`$. The two surviving terms give mass $`2/N`$ on the claimed hyperplane and zero elsewhere. [Gold-type Walsh transforms](https://doi.org/10.1016/j.ffa.2017.11.005)
+The inner average vanishes except when $`d=0`$ or $`\beta d^3=1`$. Since $`n`$ is odd, cubing permutes $`F`$ and $`\mathrm{Tr}(1)=1`$. The two surviving terms give mass $`2/N`$ on the claimed hyperplane and zero elsewhere. [Gold-type Walsh transforms](https://doi.org/10.1016/j.ffa.2017.11.005)
 
-At each of $`n`$ basis queries collect sampled labels until they span the binary dual space. Solve the equations $`\operatorname{Tr}(ju)=1`$, then compute $`\beta=u^{-3}`$ to recover that column of $`L`$. The first label is nonzero. At rank $`k`$ exactly half of the $`2^k`$ points in the current span belong to the hyperplane, giving probability $`1-2^{k-n}`$ of increasing the rank on the next draw. For one basis query the number $`T`$ of samples obeys
+At each of $`n`$ basis queries collect sampled labels until they span the binary dual space. Solve the equations $`\mathrm{Tr}(ju)=1`$, then compute $`\beta=u^{-3}`$ to recover that column of $`L`$. The first label is nonzero. At rank $`k`$ exactly half of the $`2^k`$ points in the current span belong to the hyperplane, giving probability $`1-2^{k-n}`$ of increasing the rank on the next draw. For one basis query the number $`T`$ of samples obeys
 
 ```math
 \mathbb E T=n+\sum_{d=1}^{n-1}(2^d-1)^{-1}=n+O(1).
@@ -28,11 +28,11 @@ Even for adaptively chosen flat-prompt queries, a nonzero question reveals at mo
 For uniform independent $`x,q`$, let $`P_L`$ be the law of $`(x,q,j)`$. For $`L\ne L'`$, at least half the queries satisfy $`Lq\ne L'q`$. If $`\beta\ne\beta'`$, the ratio of their masks is balanced because cubing permutes $`F`$ and the trace of a nontrivial linear functional is balanced. For a fixed $`j`$, the unnormalized amplitudes for the two masks can be written as $`A+B`$ and $`A-B`$, with $`A,B`$ independent sums of $`N/2`$ uniform signs. Writing $`S_m`$ for a sum of $`m`$ signs yields
 
 ```math
-\mathbb E_x\operatorname{TV}(p_{x,\beta},p_{x,\beta'})
+\mathbb E_x\mathrm{TV}(p_{x,\beta},p_{x,\beta'})
 =\frac2N(\mathbb E|S_{N/2}|)^2\ge\frac13.
 ```
 
-The bound follows from $`\mathbb E|S_m|\ge\sqrt{m/3}`$ by interpolation of its second and fourth moments. Hence $`\operatorname{TV}(P_L,P_{L'})\ge1/6`$. An estimated law of mean conditional error strictly below $`1/12`$ identifies the teacher by nearest-model decoding. The Hellinger affinity of each pair is at most $`\rho=\sqrt{1-(1/6)^2}<1`$. On $`m`$ independent examples the probability that a specific wrong model attains at least the teacher likelihood is at most $`\rho^m`$, by the square-root likelihood-ratio bound. A union bound over at most $`2^{n^2}`$ maps proves recovery with $`O(n^2+\log(1/\delta))`$ samples. This passive maximum-likelihood decoder uses exhaustive search over maps.
+The bound follows from $`\mathbb E|S_m|\ge\sqrt{m/3}`$ by interpolation of its second and fourth moments. Hence $`\mathrm{TV}(P_L,P_{L'})\ge1/6`$. An estimated law of mean conditional error strictly below $`1/12`$ identifies the teacher by nearest-model decoding. The Hellinger affinity of each pair is at most $`\rho=\sqrt{1-(1/6)^2}<1`$. On $`m`$ independent examples the probability that a specific wrong model attains at least the teacher likelihood is at most $`\rho^m`$, by the square-root likelihood-ratio bound. A union bound over at most $`2^{n^2}`$ maps proves recovery with $`O(n^2+\log(1/\delta))`$ samples. This passive maximum-likelihood decoder uses exhaustive search over maps.
 
 For the converse, the fourth moment of the sign sum gives $`\mathbb E_x[N\sum_jp_{x,Lq}(j)^2]=3-2/N`$ at every fixed $`L,q`$. Shannon entropy dominates collision entropy, so Jensen's inequality gives $`\mathbb E_x H(p_{x,Lq})\ge n-\log_2(3-2/N)`$. Fresh $`x,q`$ are independent of the posterior on $`L`$ and have parameter-independent laws. Each example adds at most $`\log_2 3`$ bits of information by the chain rule, so Fano's inequality again gives $`\Omega(n^2)`$ examples at fixed confidence.
 
@@ -40,7 +40,7 @@ For the converse, the fourth moment of the sign sum gives $`\mathbb E_x[N\sum_jp
 
 With fresh random signs and the $`n`$ basis queries chosen in advance, the same pairwise argument at any fixed question gives TV distance at least $`1/3`$ between different column values. Maximum likelihood over $`N-1`$ possible values per column and a union bound require $`O(n+\log(n/\delta))`$ independent examples per column, or $`\Theta(n^2)`$ in total at fixed confidence.
 
-For an observed token $`j`$, index a vector by $`t=i^3`$ and assign $`z_t=x_i(-1)^{\operatorname{Tr}(ji)}`$. One unnormalized Walsh transform gives $`\sum_t z_t(-1)^{\operatorname{Tr}(\beta t)}`$ for every candidate $`\beta`$ at once. Squaring gives each candidate's likelihood up to $`N^2`$, a common denominator. The transform takes $`O(N\log N)`$ additions after reindexing. A product of $`m`$ integer likelihood numerators needs at most $`2nm+1`$ bits. Both arithmetic and exact comparisons are polynomial in the explicitly supplied input.
+For an observed token $`j`$, index a vector by $`t=i^3`$ and assign $`z_t=x_i(-1)^{\mathrm{Tr}(ji)}`$. One unnormalized Walsh transform gives $`\sum_t z_t(-1)^{\mathrm{Tr}(\beta t)}`$ for every candidate $`\beta`$ at once. Squaring gives each candidate's likelihood up to $`N^2`$, a common denominator. The transform takes $`O(N\log N)`$ additions after reindexing. A product of $`m`$ integer likelihood numerators needs at most $`2nm+1`$ bits. Both arithmetic and exact comparisons are polynomial in the explicitly supplied input.
 
 ## A fresh scalar rule in each episode
 

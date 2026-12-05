@@ -6,7 +6,7 @@ Fix the all-positive mask. The input will encode a random set of output labels. 
 
 Suppose $`U`$ is unitary and $`N^{-3/2}\sum_{j,i}|U_{ji}|\ge a_0>0`$. At least $`R_0\ge a_0N/2`$ rows have $`\ell_1`$ norm at least $`a_0\sqrt N/2`$. Rows below this threshold account for at most half the required total and each remaining row contributes at most $`\sqrt N`$. Let $`R`$ be their labels and $`a=a_0/(2\sqrt6)`$.
 
-For every $`k`$-subset $`S\subseteq R`$ there is a real sign prompt $`f`$ such that $`p_j=|(Uf)_j|^2/N`$ assigns constant mass to labels in $`S`$ whose individual probabilities are of order $`1/k`$. To construct it, draw independent uniform complex phases $`z_j`$ for $`j\in S`$. Put $`X_i=\operatorname{Re}\sum_{j\in S}z_jU_{ji}`$ and $`f_i=\operatorname{sign}(X_i)`$ with a fixed choice at zero. For $`u=Uf/\sqrt N`$,
+For every $`k`$-subset $`S\subseteq R`$ there is a real sign prompt $`f`$ such that $`p_j=|(Uf)_j|^2/N`$ assigns constant mass to labels in $`S`$ whose individual probabilities are of order $`1/k`$. To construct it, draw independent uniform complex phases $`z_j`$ for $`j\in S`$. Put $`X_i=\mathrm{Re}\sum_{j\in S}z_jU_{ji}`$ and $`f_i=\mathrm{sign}(X_i)`$ with a fixed choice at zero. For $`u=Uf/\sqrt N`$,
 
 ```math
 \sum_{j\in S}|u_j|\ge \frac{1}{\sqrt N}\sum_i |X_i|.
