@@ -1,0 +1,54 @@
+name: Check hosted research mathematics
+
+on:
+  pull_request:
+    branches:
+      - research/context-reuse
+    paths:
+      - .github/workflows/hosted-math.yml
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out the proposed scientific source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: science-source
+          persist-credentials: false
+      - name: Check out the public renderer verification tools
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: GoGoKo699/Quantum-Memory-Calibration
+          ref: 5ac96ffd0d7a3d5ac96195d9b74f53f022b1a468
+          path: public-checker
+          sparse-checkout: verification/hosted_math
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install the pinned rendering dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1 mathjax-full@3.2.1
+          node "$RUNNER_TEMP/math-runtime/node_modules/playwright/cli.js" install chromium
+      - name: Inspect rendered research and learning pages
+        env:
+          SCIENCE_REVISION: ${{ github.event.pull_request.base.sha }}
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
+          node public-checker/verification/hosted_math/capture_hosted_math.cjs --root science-source --repository "$GITHUB_REPOSITORY" --revision "$SCIENCE_REVISION" --output "$RUNNER_TEMP/hosted-review"
+      - name: Save the report and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hosted-review-${{ github.event.pull_request.base.sha }}
+          path: ${{ runner.temp }}/hosted-review
+          if-no-files-found: error
+          retention-days: 14
