@@ -19,49 +19,7 @@ At each of $`n`$ basis queries collect sampled labels until they span the binary
 \mathbb E T=n+\sum_{d=1}^{n-1}(2^d-1)^{-1}=n+O(1).
 ```
 
-For any positive # Learning the query map from sampled tokens
-
-Each example consists of a classical prompt, a question, and one output token. The unknown parameter $`L`$ ranges over invertible binary linear maps on $`n`$ bits, with $`n\ge3`$ odd. All field conventions and the cubic query law are public. The training and inference prompts are independent. After recovering the map, the learned model specifies the output law for every query, including sums of training directions and fresh prompts. [Definition of the output law](learned-queries.md)
-
-## Designed calibration on a flat prompt
-
-Set every sign to $`+1`$ and choose a nonzero question. Write $`\beta=Lq`$ and $`u=\beta^{-1/3}`$ in $`F=\mathbb F_{2^n}`$. A token $`j`$ is uniform on the affine hyperplane $`\mathrm{Tr}(ju)=1`$. To see this, square the Fourier sum and group the pairs of indices according to their difference $`d`$. The identity $`\mathrm{Tr}(ai^2)=\mathrm{Tr}(a^{2^{n-1}}i)`$ gives
-
-```math
-p_{1,\beta}(j)=N^{-1}\sum_d(-1)^{\mathrm{Tr}(jd+\beta d^3)}
-\mathbb E_i(-1)^{\mathrm{Tr}([\beta d^2+(\beta d)^{2^{n-1}}]i)}.
-```
-
-The inner average vanishes except when $`d=0`$ or $`\beta d^3=1`$. Since $`n`$ is odd, cubing permutes $`F`$ and $`\mathrm{Tr}(1)=1`$. The two surviving terms give mass $`2/N`$ on the claimed hyperplane and zero elsewhere. [Gold-type Walsh transforms](https://doi.org/10.1016/j.ffa.2017.11.005)
-
-At each of $`n`$ basis queries collect sampled labels until they span the binary dual space. Solve the equations $`\mathrm{Tr}(ju)=1`$, then compute $`\beta=u^{-3}`$ to recover that column of $`L`$. The first label is nonzero. At rank $`k`$ exactly half of the $`2^k`$ points in the current span belong to the hyperplane, giving probability $`1-2^{k-n}`$ of increasing the rank on the next draw. For one basis query the number $`T`$ of samples obeys
-
-```math
-\mathbb E T=n+\sum_{d=1}^{n-1}(2^d-1)^{-1}=n+O(1).
-```
-
-t`$ strictly below # Learning the query map from sampled tokens
-
-Each example consists of a classical prompt, a question, and one output token. The unknown parameter $`L`$ ranges over invertible binary linear maps on $`n`$ bits, with $`n\ge3`$ odd. All field conventions and the cubic query law are public. The training and inference prompts are independent. After recovering the map, the learned model specifies the output law for every query, including sums of training directions and fresh prompts. [Definition of the output law](learned-queries.md)
-
-## Designed calibration on a flat prompt
-
-Set every sign to $`+1`$ and choose a nonzero question. Write $`\beta=Lq`$ and $`u=\beta^{-1/3}`$ in $`F=\mathbb F_{2^n}`$. A token $`j`$ is uniform on the affine hyperplane $`\mathrm{Tr}(ju)=1`$. To see this, square the Fourier sum and group the pairs of indices according to their difference $`d`$. The identity $`\mathrm{Tr}(ai^2)=\mathrm{Tr}(a^{2^{n-1}}i)`$ gives
-
-```math
-p_{1,\beta}(j)=N^{-1}\sum_d(-1)^{\mathrm{Tr}(jd+\beta d^3)}
-\mathbb E_i(-1)^{\mathrm{Tr}([\beta d^2+(\beta d)^{2^{n-1}}]i)}.
-```
-
-The inner average vanishes except when $`d=0`$ or $`\beta d^3=1`$. Since $`n`$ is odd, cubing permutes $`F`$ and $`\mathrm{Tr}(1)=1`$. The two surviving terms give mass $`2/N`$ on the claimed hyperplane and zero elsewhere. [Gold-type Walsh transforms](https://doi.org/10.1016/j.ffa.2017.11.005)
-
-At each of $`n`$ basis queries collect sampled labels until they span the binary dual space. Solve the equations $`\mathrm{Tr}(ju)=1`$, then compute $`\beta=u^{-3}`$ to recover that column of $`L`$. The first label is nonzero. At rank $`k`$ exactly half of the $`2^k`$ points in the current span belong to the hyperplane, giving probability $`1-2^{k-n}`$ of increasing the rank on the next draw. For one basis query the number $`T`$ of samples obeys
-
-```math
-\mathbb E T=n+\sum_{d=1}^{n-1}(2^d-1)^{-1}=n+O(1).
-```
-
-\ln 2`$, the geometric waiting times give $`\mathbb E\exp[t(T-n)]\le C_t`$, where $`C_t=\prod_{d\ge1}(1-2^{-d})/(1-e^t2^{-d})`$ is finite. Independent samples for each basis query therefore give exact recovery in $`n^2+O(n)`$ samples in expectation and at most $`n^2+O(n+\log(1/\delta))`$ with probability $`1-\delta`$. Solving field equations takes polynomial time in $`n`$ per sample. Scanning or communicating an explicitly written prompt also incurs its $`N`$-sign input cost.
+For any positive $`t`$ strictly below $`\ln 2`$, the geometric waiting times give $`\mathbb E\exp[t(T-n)]\le C_t`$, where $`C_t=\prod_{d\ge1}(1-2^{-d})/(1-e^t2^{-d})`$ is finite. Independent samples for each basis query therefore give exact recovery in $`n^2+O(n)`$ samples in expectation and at most $`n^2+O(n+\log(1/\delta))`$ with probability $`1-\delta`$. Solving field equations takes polynomial time in $`n`$ per sample. Scanning or communicating an explicitly written prompt also incurs its $`N`$-sign input cost.
 
 Even for adaptively chosen flat-prompt queries, a nonzero question reveals at most one bit of mutual information about $`L`$. Conditional on $`L`$ its output entropy is $`n-1`$, and the output entropy before learning $`L`$ is at most $`n`$. A zero question carries no information. Since $`\log_2|\mathrm{GL}(n,2)|=n^2+O(1)`$, Fano's inequality requires $`\Omega(n^2)`$ examples for fixed-confidence exact recovery of a uniformly chosen map at a fixed sample budget.
 
