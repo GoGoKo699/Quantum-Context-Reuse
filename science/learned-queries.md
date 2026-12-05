@@ -1,16 +1,16 @@
 # A learned short query and its inference cost
 
-Let $`n\ge3`$ be odd, $`N=2^n`$ and $`F=\mathbb F_{2^n}`$ in a public binary basis. The $`N`$ prompt signs are indexed by $`i\in F`$. The late query is a single $`n`$-bit element $`q`$. An invertible binary linear map $`L`$ sends it to $`\beta=Lq`$. With $`\operatorname{Tr}`$ the field trace to one bit, the output law on $`j\in F`$ is
+Let $`n\ge3`$ be odd, $`N=2^n`$ and $`F=\mathbb F_{2^n}`$ in a public binary basis. The $`N`$ prompt signs are indexed by $`i\in F`$. The late query is a single $`n`$-bit element $`q`$. An invertible binary linear map $`L`$ sends it to $`\beta=Lq`$. With $`\mathrm{Tr}`$ the field trace to one bit, the output law on $`j\in F`$ is
 
 ```math
-p_{x,\beta}(j)=\frac1{N^2}\left|\sum_{i\in F}x_i(-1)^{\operatorname{Tr}(\beta i^3+ji)}\right|^2.
+p_{x,\beta}(j)=\frac1{N^2}\left|\sum_{i\in F}x_i(-1)^{\mathrm{Tr}(\beta i^3+ji)}\right|^2.
 ```
 
 Each position has a fixed key $`i^3`$. The learned query selects a phase at each position, and the Walsh transform mixes positions into a vocabulary symbol. The task provides a precise test of a single generative readout. Its grammar, training data and scoring rule are specified algebraically. [Learning the map](query-learning.md)
 
 ## An exact circuit and its resources
 
-Prepare $`n`$ address qubits in a uniform superposition. Scan all $`N`$ signs, applying a phase to the corresponding address whenever the sign is negative. The state retained is $`N^{-1/2}\sum_i x_i|i\rangle`$. Once $`q`$ arrives, compute $`\beta=Lq`$. The binary map $`i\mapsto i^2`$ is linear and field multiplication is bilinear, so $`\operatorname{Tr}(\beta i^3)`$ has degree at most two in the address bits. A layer comprising at most $`n`$ single-qubit $`Z`$ gates and $`\binom n2`$ controlled-$`Z`$ gates suffices for the diagonal. Apply $`n`$ Hadamards and measure, then express the output in the public trace-dual labeling. These post-query gates are Clifford. A general sign prompt may require non-Clifford gates in the earlier scan.
+Prepare $`n`$ address qubits in a uniform superposition. Scan all $`N`$ signs, applying a phase to the corresponding address whenever the sign is negative. The state retained is $`N^{-1/2}\sum_i x_i|i\rangle`$. Once $`q`$ arrives, compute $`\beta=Lq`$. The binary map $`i\mapsto i^2`$ is linear and field multiplication is bilinear, so $`\mathrm{Tr}(\beta i^3)`$ has degree at most two in the address bits. A layer comprising at most $`n`$ single-qubit $`Z`$ gates and $`\binom n2`$ controlled-$`Z`$ gates suffices for the diagonal. Apply $`n`$ Hadamards and measure, then express the output in the public trace-dual labeling. These post-query gates are Clifford. A general sign prompt may require non-Clifford gates in the earlier scan.
 
 The inference boundary costs exactly $`n`$ retained qubits for this circuit. The general map can be recorded once in $`n^2`$ classical bits shared by both models. A fresh scalar rule per episode costs $`n`$ rule bits on each side. Computing the classical mask coefficients, storing training examples, scanning the input, decoder workspace, gate synthesis and time are separate resource accounts. There is no claimed running-time separation or natural-language performance guarantee. An interactive protocol that sends the short question back to a party still holding the input changes the access model. [Full task and query timing](context-reuse.md)
 
@@ -21,7 +21,7 @@ Here $`x`$ is uniform on sign vectors and $`q`$ is independently uniform. Error 
 The proof works more generally with $`t-1`$ independent field words, for $`t\ge2`$. Write
 
 ```math
-v_{q,s}(i)=N^{-1/2}(-1)^{\operatorname{Tr}(si+\sum_{h=1}^{t-1}q_h i^{2h+1})},
+v_{q,s}(i)=N^{-1/2}(-1)^{\mathrm{Tr}(si+\sum_{h=1}^{t-1}q_h i^{2h+1})},
 \qquad p_x(s\mid q)=\frac{\langle x,v_{q,s}\rangle^2}{N}.
 ```
 
@@ -57,7 +57,7 @@ The simulated mean therefore exceeds $`3/2`$ at error $`1/64`$. Fixing all input
 \le e^{8\lambda/7}.
 ```
 
-The first inequality uses $`\cosh z\le e^{z^2/2}`$ and Gaussian integration. The last uses $`2\lambda\|A\|\le1/8`$ and $`\operatorname{tr}A=1`$. Markov's inequality gives $`\Pr[x^{\mathsf T}Ax\ge5/4]\le\exp[-3/(448D_t)]`$. A union bound over tables bounds the mean score by $`5/4+32\cdot2^b\exp[-3/(448D_t)]`$, including after averaging the coins. Consequently $`b\ge3/(448D_t\ln2)-7`$. This gives $`\Omega(N^{1-1/t}/t)`$ bits when that expression grows. With one cubic query word, the classical lower bound is $`\Omega(\sqrt N)`$, and retaining all signs gives an exact $`O(N)`$ upper bound.
+The first inequality uses $`\cosh z\le e^{z^2/2}`$ and Gaussian integration. The last uses $`2\lambda\|A\|\le1/8`$ and $`\mathrm{tr}(A)=1`$. Markov's inequality gives $`\Pr[x^{\mathsf T}Ax\ge5/4]\le\exp[-3/(448D_t)]`$. A union bound over tables bounds the mean score by $`5/4+32\cdot2^b\exp[-3/(448D_t)]`$, including after averaging the coins. Consequently $`b\ge3/(448D_t\ln2)-7`$. This gives $`\Omega(N^{1-1/t}/t)`$ bits when that expression grows. With one cubic query word, the classical lower bound is $`\Omega(\sqrt N)`$, and retaining all signs gives an exact $`O(N)`$ upper bound.
 
 **Independent answers.** The compressed quantum encoder and all audit bounds apply to this short family. Its zero query realizes the all-positive mask, enough for the worst-case lower bounds. Equivalently, at any fixed question the public mask can be absorbed into a worst-case sign prompt. A separate classical batch converse gives a strict asymptotic memory advantage at every sublinear batch size and linear costs for both models at linear batch sizes under the uniform-input criterion. The exact classical interpolation within the sublinear regime remains open. [Quantum memory proof](reuse-converse.md) · [Classical batch converse](repeated-short-query.md)
 

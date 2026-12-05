@@ -96,7 +96,7 @@ Squaring in characteristic two is binary linear. Multiplying the result by $`i`$
 
 ### M23 · What does a single ordinary calibration token reveal?
 
-For odd $`n`$ and a flat prompt, the nonzero coefficient $`\beta`$ yields tokens on the affine hyperplane $`\operatorname{Tr}(ju)=1`$ with $`\beta u^3=1`$. Use M09 and M21 to verify how the field-of-eight labels 001, 011, 101 determine the hyperplane normal. [Calibration proof][learn] · [Worked trace equations][bridge]
+For odd $`n`$ and a flat prompt, the nonzero coefficient $`\beta`$ yields tokens on the affine hyperplane $`\mathrm{Tr}(ju)=1`$ with $`\beta u^3=1`$. Use M09 and M21 to verify how the field-of-eight labels 001, 011, 101 determine the hyperplane normal. [Calibration proof][learn] · [Worked trace equations][bridge]
 
 ### M24 · Why do basis queries determine unseen questions?
 

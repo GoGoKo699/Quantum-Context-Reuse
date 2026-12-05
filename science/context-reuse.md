@@ -49,7 +49,7 @@ Take $`L=\min\{K,\lceil\binom r2/\varepsilon\rceil\}`$ when $`\varepsilon>0`$ an
 For two reported positions the distance is known exactly. With probability $`1/L`$ the indices coincide and both tokens are the same fresh draw. Otherwise the two tokens are independent. Subtracting the product law gives
 
 ```math
-\operatorname{TV}=\frac{1-\sum_jp_j^2}{L}.
+\mathrm{TV}=\frac{1-\sum_jp_j^2}{L}.
 ```
 
 Thus 100 genuine independent draws suffice for a one-percent pairwise audit on an arbitrarily long report. Higher-order audits require more retained information. [Matching converse](reuse-converse.md) · [Exact rational checks](../verification/vision_verify.py) · [Diaconis and Freedman on finite exchangeability](https://doi.org/10.1214/aop/1176994663)
