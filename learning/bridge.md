@@ -1,8 +1,8 @@
 # From a phase query to a reusable context
 
-Ronald de Wolf’s *Quantum Computing: Lecture Notes*, arXiv:1907.09415v5 (16 January 2023), is the educational anchor. Sections 1.2–1.4 explain how a qubit register evolves and what a measurement returns. Section 2.4.2 gives the Bernstein–Vazirani example of recovering a character by interference. Section 15.2 bounds the information one can extract from an encoding. Sections 16.1–16.2 explain how separated inputs turn memory into a communication problem. The version number fixes the section numbering. [Author’s copy](https://homepages.cwi.nl/~rdewolf/qcnotes.pdf) · [Version record](https://arxiv.org/abs/1907.09415v5)
+John Watrous’s *The Theory of Quantum Information* (Cambridge University Press, 2018) supplies the common educational anchor for the two phase-state readouts. Section 2.1 introduces registers and states. Section 2.3 covers measurements and instruments, including how an outcome can leave a quantum state for a later measurement. Section 3.1 shows how state discrimination is controlled by a signed operator. For computational and communication background, see de Wolf’s lecture notes. [Watrous](https://johnwatrous.com/wp-content/uploads/TQI.pdf) · [de Wolf, version 5](https://arxiv.org/abs/1907.09415v5)
 
-| Concept in the notes | How to read it here |
+| Background concept | How to read it here |
 | --- | --- |
 | A basis string of length $`n`$ labels one of $`2^n`$ register states | Address $`i`$ labels one of $`N=2^n`$ classical prompt signs. |
 | Phase changes can affect later interference | The prompt stores signs in amplitudes. The question changes those signs once more before the Walsh transform. |
@@ -27,6 +27,12 @@ With a pool of $`L`$ genuine draws the same reasoning gives pairwise error $`(1-
 Suppose the prompt has eight signs and three exact draws are needed after the question arrives. An ordered triple of addresses $`(i,j,k)`$ contributes phase $`x_i x_j x_k`$. Repeated signs cancel in pairs, so $`(2,2,5)`$ has the same phase as $`(7,7,5)`$. The only possible sets of odd-multiplicity addresses have size one or three. There are $`8+56=64`$ such sets. One normalized vector for each set suffices to represent all these three-copy inputs in six qubits. Three bare address registers use nine.
 
 The known multiplicity of each set gives its initial amplitude. Scanning the prompt adds a sign on each set containing a negative address. After the query a public isometry splits off one address, leaving the correctly compressed state for the remaining two. Measuring the extracted register leaves those two available. This accounts for independence as well as the register size. [Compression and extraction](../science/context-reuse.md)
+
+## Two supplied copies with an early endpoint bit
+
+Take the same grouping rule as in the three-copy example. With two copies over eight sites, eight equal-address tuples give the empty label and each of the 28 distinct pairs has two orderings. Consider an edge between left site 0 and right site 4. The sign-weighted state average retains the link between the empty label and the pair $`\{0,4\}`$. It also retains the link between $`\{0,2\}`$ and $`\{4,2\}`$ because their common site cancels. Applying the same test to every pair gives the matrix for that edge.
+
+In this experiment one leading endpoint bit must be public before the edge matching is disclosed. Watrous’s Section 2.3 describes the early instrument and the state it leaves. Section 3.1 provides the state-discrimination framework for the late signed readout. The context-reuse batch uses the parity coordinates to recover independent draws. The early instrument uses them to retain enough coherence for a different output law. [Worked transfer and bounds](../science/timed-readout.md)
 
 ## Learning a short question from three observed tokens
 

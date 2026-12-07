@@ -1,6 +1,6 @@
 """Small finite checks for repeated sampling from a Walsh phase state."""
 
-from itertools import product
+from itertools import combinations, product
 from fractions import Fraction
 from math import comb
 from random import Random
@@ -51,6 +51,29 @@ def parity_span(n, copies):
     table = walsh_table(1 << n)[:, kept]
     assert np.array_equal(table.T @ table, (1 << n) * np.eye(predicted))
     print(f"N={n:3} copies={copies:2} span={predicted}")
+
+
+def timed_signed_moments():
+    # With two registers over eight sites the amplitudes times sqrt(32)
+    # have integer magnitudes: two for the empty label and one for each pair.
+    labels = [0] + [(1 << i) | (1 << j) for i, j in combinations(range(8), 2)]
+    tuple_counts = np.zeros(256, dtype=np.int64)
+    for first, second in product(range(8), repeat=2):
+        tuple_counts[(1 << first) ^ (1 << second)] += 1
+    magnitudes = np.array([2] + [1] * 28, dtype=np.int64)
+    assert np.array_equal(tuple_counts[labels], 2 * magnitudes**2)
+    assert np.count_nonzero(tuple_counts) == len(labels) == 29
+
+    characters = walsh_table(256)
+    columns = characters[:, labels] * magnitudes
+    pair_difference = np.bitwise_xor.outer(labels, labels)
+    for left, right in product(range(4), range(4, 8)):
+        edge = (1 << left) | (1 << right)
+        direct = columns.T @ (characters[:, edge, None] * columns)
+        predicted = 256 * np.outer(magnitudes, magnitudes) * (pair_difference == edge)
+        assert np.array_equal(direct, predicted)
+        assert np.count_nonzero(direct) == 14
+    print("Two-copy early readout: 29 parity labels and 16 exact signed moments")
 
 
 def parity_peel(n, copies):
@@ -117,6 +140,7 @@ if __name__ == "__main__":
         fork_sample(n, k)
     for n, copies in ((4, 1), (4, 2), (4, 3), (4, 4), (4, 6), (8, 2), (8, 3), (8, 4)):
         parity_span(n, copies)
+    timed_signed_moments()
     parity_peel(4, 3)
     parity_peel(6, 2)
     complex_fourier(12, [1, 3, 4])

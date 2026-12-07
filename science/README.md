@@ -14,6 +14,10 @@ The full-batch guarantee controls the joint law of all the reported answers. At 
 
 The learned readout starts from classical signs and finishes with classical tokens. Both the quantum and classical models read the explicit prompt. The quantum advantage concerns retained information between the prompt and the question. Training cost, general-language quality, post-query workspace and execution time are distinct quantities. [Resource accounts](learned-queries.md)
 
+## Timed readout from supplied copies
+
+The odd-multiplicity representation has a second use when the source supplies two specimens and a leading endpoint bit must be announced before matching is known. The signed parity moments give exact visibility bounds and receivers under a retained coherent dimension limit. [From parity labels to early readout](timed-readout.md)
+
 ## Reproducing the finite experiments
 
 From the repository root, run the following with Python 3.10 or later and NumPy installed.
@@ -24,7 +28,7 @@ python verification/shortq_verify.py
 python verification/check_short_query_batches.py
 ```
 
-The first script checks parity-subspace dimensions, exact extraction on small sign vectors, overlap for hidden sets, a complex Fourier example and rational pairwise-TV identities. For eight signs and three copies it finds 64 parity labels. For weights proportional to $`(1,2,5)`$ and four pool entries the pairwise distance is exactly $`17/128`$. [Context verifier](../verification/vision_verify.py)
+The first script checks parity-subspace dimensions, exact extraction on small sign vectors, overlap for hidden sets, a complex Fourier example and rational pairwise-TV identities. For eight signs it finds 29 labels with two copies and 64 with three. It also verifies all sixteen signed edge moments for the supplied-copy example. For weights proportional to $`(1,2,5)`$ and four pool entries the pairwise distance is exactly $`17/128`$. [Context verifier](../verification/vision_verify.py)
 
 The second script checks the trace pairing, Gold spectrum and all pair syndromes in dimensions $`n=3,5,7`$. It reconstructs a fresh map from ordinary tokens at basis queries and checks every held-out query composition with a fresh sign prompt. For $`n=7`$ the seeded calibration uses 58 tokens and verifies 120 held-out questions. The passive recovery order and the asymptotic lower bounds follow from the proofs. [Short-query verifier](../verification/shortq_verify.py)
 

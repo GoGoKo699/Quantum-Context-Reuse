@@ -25,6 +25,10 @@ Two distinctions matter when evaluating generated outputs.
 - **Independence.** A model can sample independently 100 times, save those outputs, then make an arbitrarily long batch by resampling from that pool. Every pair of positions is within 1% TV of two independent draws. Testing whole batches changes the required memory. [Proof for tests of any order](science/reuse-converse.md)
 - **Learning.** Calibration can recover the binary query map from ordinary sampled symbols. Flat prompts and basis questions take $`n^2+O(n)`$ symbols in expectation. With passive, independently uniform prompts and queries, the fixed-confidence sample complexity is $`\Theta(n^2)`$ and the stated algorithm searches over maps. [Training experiments and identifiability](science/query-learning.md)
 
+## What changes when the source supplies copies?
+
+With two physical copies over eight sites, the same parity coordinates give 29 labels. If one leading endpoint bit must be announced before an XOR or field-affine query, the unrestricted visibility is 0.893027424 for both families. At joint TV 0.06 the certified dimension bounds are 4–10 for XOR and 4–13 for affine. With one retained level, an XOR receiver already exceeds the affine upper bound. [Setup and comparison](science/timed-readout.md) · [Early Quantum Readout proof and exact verifiers](https://github.com/GoGoKo699/Early-Quantum-Readout/blob/main/science/two-copy-readout.md)
+
 ## Read and reproduce
 
 - [Scientific account](science/README.md) — model, constructions, proofs and open bounds.
