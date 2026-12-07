@@ -1,6 +1,6 @@
 # A 30-milestone map of quantum context reuse
 
-The first ten milestones build one experiment from individual signs, gates and draws. The next twenty reconstruct the compression, the two memory lower bounds and the learning result. Begin with the [worked bridge](bridge.md), or follow the [science index](../science/README.md) directly to a proof. Section numbers below refer to Ronald de Wolf’s [lecture notes, version 5][anchor].
+The first ten milestones build one experiment from individual signs, gates and draws. The next twenty reconstruct the compression, the two memory lower bounds and the learning result. Begin with the [worked bridge](bridge.md), or follow the [science index](../science/README.md) directly to a proof. The common educational anchor is John Watrous’s [The Theory of Quantum Information][anchor]. The communication and algorithm background also draws on Ronald de Wolf’s [lecture notes, version 5][dewolf].
 
 ## Background and preliminaries
 
@@ -10,11 +10,11 @@ An encoder reads one sign per address and then loses access to its input. Identi
 
 ### M02 · How can four signs fit in two qubits for this task?
 
-A register with four addresses holds four amplitudes whose squared magnitudes sum to one. Set each amplitude to half of its prompt sign. Explain why direct measurement yields a uniform label for every prompt and how a later operation can still use their relative signs. Builds on M01 by exhibiting an actual retained state. [Anchor §§1.2–1.3][anchor] · [Four-sign example][bridge]
+A register with four addresses holds four amplitudes whose squared magnitudes sum to one. Set each amplitude to half of its prompt sign. Explain why direct measurement yields a uniform label for every prompt and how a later operation can still use their relative signs. Builds on M01 by exhibiting an actual retained state. [Watrous §2.1][anchor] · [Four-sign example][bridge]
 
 ### M03 · What does the Walsh measurement do to a character?
 
-A Walsh character assigns sign $`(-1)^{a\cdot i}`$ to address $`i`$. Applying one Hadamard per qubit adds the character amplitudes constructively at label $`a`$ and cancels them elsewhere. Use M02 to explain how a single measurement can return the hidden label exactly in this special case. [Anchor §§1.4, 2.4.2][anchor] · [Context readout][context]
+A Walsh character assigns sign $`(-1)^{a\cdot i}`$ to address $`i`$. Applying one Hadamard per qubit adds the character amplitudes constructively at label $`a`$ and cancels them elsewhere. Use M02 to explain how a single measurement can return the hidden label exactly in this special case. [Watrous §2.3][anchor] · [Hadamard example in de Wolf §§1.4, 2.4.2][dewolf] · [Context readout][context]
 
 ### M04 · Where does the choice of question enter?
 
@@ -30,11 +30,11 @@ Conditional on the prompt and question, independent draws have product law. Comp
 
 ### M07 · How can the size of a subspace save memory?
 
-An input known to lie in a $`D`$-dimensional subspace can be represented exactly using the ceiling of $`\log_2 D`$ qubits and a fixed change of coordinates. Relate this count to M02. For repeated sign states the central problem becomes counting the directions the family can occupy. [Anchor §1.3][anchor] · [Three-copy example][bridge]
+An input known to lie in a $`D`$-dimensional subspace can be represented exactly using the ceiling of $`\log_2 D`$ qubits and a fixed change of coordinates. Relate this count to M02. For repeated sign states the central problem becomes counting the directions the family can occupy. [Watrous §2.1][anchor] · [Three-copy example][bridge]
 
 ### M08 · How can classical information certify a quantum memory lower bound?
 
-With no prior entanglement, any measurement of a $`b`$-qubit message yields at most $`b`$ bits of mutual information about the sender’s random choice. Join this fact to M01 and M05. A successful lower bound must identify a random property that approximate outputs actually reveal. [Anchor §15.2][anchor] · [List information][converse]
+With no prior entanglement, any measurement of a $`b`$-qubit message yields at most $`b`$ bits of mutual information about the sender’s random choice. Join this fact to M01 and M05. A successful lower bound must identify a random property that approximate outputs actually reveal. [Accessible information in de Wolf §15.2][dewolf] · [List information][converse]
 
 ### M09 · How does a finite field encode a question in one word?
 
@@ -42,7 +42,7 @@ A field of size $`2^n`$ represents each element using $`n`$ bits. The trace pair
 
 ### M10 · Which experiments can be compared across this memory boundary?
 
-Put M01–M09 together. Specify the encoder’s input, time of query disclosure, permitted rereads, shared rule, requested number of draws, and accuracy measured on those draws. Explain how sending the cache to a second party implements this experiment, and why sending a short query back would change it. [Anchor §§16.1–16.2][anchor] · [Resource model][context] · [Short-query model][short]
+Put M01–M09 together. Specify the encoder’s input, time of query disclosure, permitted rereads, shared rule, requested number of draws, and accuracy measured on those draws. Explain how sending the cache to a second party implements this experiment, and why sending a short query back would change it. [Communication in de Wolf §§16.1–16.2][dewolf] · [Resource model][context] · [Short-query model][short]
 
 ## Narrative and innovation
 
@@ -56,7 +56,7 @@ Prepare $`K`$ copies from the same known classical input. Every interchange of c
 
 ### M13 · What do binary signs let us discard from a tuple?
 
-For a tuple of addresses the accumulated phase is a product of signs. Even occurrences cancel. Use M11–M12 to identify the allowed sets of odd multiplicities and explain the $`64`$ directions for three copies at $`N=8`$. The grouped vector lengths still depend on the multiplicities. [Parity encoding][context] · [Six-qubit example][bridge]
+For a tuple of addresses the accumulated phase is a product of signs. Even occurrences cancel. Use M11–M12 to identify the allowed sets of odd multiplicities and explain the $`64`$ directions for three copies at $`N=8`$. The grouped vector lengths still depend on the multiplicities. Repeat with two physically supplied copies and obtain 29 labels. A two-site sign-weighted average keeps matrix entries whose labels differ by that pair. Use this to explain why the late matching in early readout controls which coherences matter. [Parity encoding][context] · [Six-qubit example][bridge] · [Watrous §§2.3, 3.1][anchor] · [Timed readout][timed]
 
 ### M14 · How is one exact token extracted without spoiling later draws?
 
@@ -126,7 +126,9 @@ Track distinct reported labels for the same query. A bounded score prevents a de
 
 Combine M17, M22, M26 and M29. For $`K=o(N)`$ the exact quantum encoding costs asymptotically less than the classical lower bound. At $`K`$ proportional to $`N`$, the repeated-query converses force linear memory in both models. State which quantities are known only between upper and lower bounds at intermediate $`K`$, why a persistent prompt would change the comparison, and where input scanning, training and generating an answer enter the resource account. [Repeated short queries][batch] · [Scientific synthesis][science]
 
-[anchor]: https://arxiv.org/abs/1907.09415v5
+[anchor]: https://johnwatrous.com/wp-content/uploads/TQI.pdf
+[dewolf]: https://arxiv.org/abs/1907.09415v5
+[timed]: ../science/timed-readout.md
 [context]: ../science/context-reuse.md
 [converse]: ../science/reuse-converse.md
 [short]: ../science/learned-queries.md

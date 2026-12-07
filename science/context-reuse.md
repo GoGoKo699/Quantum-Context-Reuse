@@ -42,6 +42,8 @@ Prepare known amplitudes $`\sqrt{c_L(A)/N^L}`$ in this basis. At address $`i`$, 
 
 Omit terms with zero multiplicity. Counting the final address gives the normalization. Each pair on the right determines its unique original parity set, so different columns are orthogonal. Substitution of the amplitudes factors the image into the compressed $`(L-1)`$-copy state and one phase state for $`z`$. Apply the readout to that register and iterate. For $`N=8`$, $`L=3`$, the encoder needs 64 parity labels, or six qubits. The isometry states the operations exactly. Its optimal fault-tolerant gate cost remains open. [Finite isometry checks](../verification/vision_verify.py)
 
+The same parity basis can represent physical specimens that a receiver is given. With two copies and eight sites it gives 29 labels. Requiring a leading endpoint bit before a late matching query creates a separate constraint on the retained branch dimension. [Supplied-copy comparison](timed-readout.md)
+
 ## A decoder for an order-limited audit
 
 Take $`L=\min\{K,\lceil\binom r2/\varepsilon\rceil\}`$ when $`\varepsilon>0`$ and $`L=K`$ at zero. If $`L=K`$, provide independent samples directly. Otherwise, generate $`L`$ independent samples, then choose a uniform pool member independently for each reported position. At any $`r`$ positions with distinct pool indices, the token law is the desired product. The probability of an index collision is at most $`\binom r2/L`$, proving the upper bound. The histogram of the pool has at most $`\binom{N+L-1}{L}`$ possible values.

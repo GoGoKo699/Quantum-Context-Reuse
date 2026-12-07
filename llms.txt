@@ -6,6 +6,7 @@ A binary sign prompt is read before the query is known. What can an arbitrary cl
 
 - [Overview](README.md) and [scientific index](science/README.md): model, parameters, independent batch and resource choices.
 - [Phase encoding and compression](science/context-reuse.md): unrestricted masks, retained qubits, exact output extraction and prompt rereads.
+- [Supplied-copy early readout](science/timed-readout.md): 29 parity labels, signed edge moments, exact visibility checks and bounded retained dimensions.
 - [Converse and audits](science/reuse-converse.md): dense unitary packing, information in a list and tests inspecting only part of a batch.
 - [Learned short queries](science/learned-queries.md): cubic masks, small measurement circuit, classical one-answer bound and longer query variants.
 - [Learning from generated symbols](science/query-learning.md): designed versus passive examples, recovery of a global map and an episodic scalar.
